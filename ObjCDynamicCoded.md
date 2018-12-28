@@ -41,8 +41,7 @@ You can specify the object's version by overriding
 When you initialize an instance of type of `ObjCDynamicCoded`, the
 `+version` method might return different value which compares to the
 current binary's. `ObjCDynamicCoded` offers a lightweight migration
-mechanism to deal with one-to-one inter-property migrations in this
-situation.
+mechanism to do property-level migrations in this situation.
 
 ```objc
 + (BOOL)migrateValue:(id _Nullable * _Nonnull)value
