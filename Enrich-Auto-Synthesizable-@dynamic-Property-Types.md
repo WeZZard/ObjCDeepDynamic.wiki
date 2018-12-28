@@ -52,16 +52,28 @@ it means `assign`.
 
 ## Example
 
-There is a detailed example.
+There is a detailed example which adds `@dynamic` property auto
+synthesizing support to a C struct `Version`.
+
+Version.h
 
 ```objc
-#import <ObjCDeepDynamic/ObjCDynamicPropertySynthesizer.h>
+#import <Foundation/Foundation.h>
 
 typedef struct _Version {
     NSUInteger majorVersion;
     NSUInteger minorVersion;
     NSUInteger patchVersion;
 } Version;
+```
+
+Version.m
+
+```objc
+#import <Foundation/Foundation.h>
+#import <ObjCDeepDynamic/ObjCDynamicPropertySynthesizer.h>
+
+#import "Version.h"
 
 @interface _VersionStorage: NSObject
 @property (nonatomic, assign) NSUInteger majorVersion;
@@ -104,7 +116,27 @@ typedef struct _Version {
         [self setPrimitiveValue: versionStorage forKey: _prop];
     }
 };
+```
 
+Config.h
+
+```objc
+#import <Foundation/Foundation.h>
+#import <ObjCDeepDynamic/ObjCDeepDynamic.h>
+
+@interface Config: NSObject
+@property (nonatomic, assign) Version version;
+@end
+```
+
+Config.m
+
+```objc
+#import "Config.h"
+
+@implementation Config: NSObject
+@dynamic version;
+@end
 ```
 
 ## Notes
