@@ -41,7 +41,8 @@ You can specify the object's version by overriding
 When you initialize an instance of type of `ObjCDynamicCoded`, the
 `+version` method might return different value which compares to the
 current binary's. `ObjCDynamicCoded` offers a lightweight migration
-mechanism to deal with one-to-one migrations in this situation.
+mechanism to deal with one-to-one inter-property migrations in this
+situation.
 
 ```objc
 + (BOOL)migrateValue:(id _Nullable * _Nonnull)value
@@ -50,9 +51,12 @@ mechanism to deal with one-to-one migrations in this situation.
                   to:(NSInteger)toVersion
 {
     if (fromVersion == 0 && toVersion == 1) {
-        NSString * newValue = @"newValue";
-        * value = newValue;
-        return YES;
+        id oldValue = * value;
+        if (oldValue != nil && [oldValue isKindOfClass: [NSString class]]) {
+            NSString * newValue = @"newValue";
+            * value = newValue;
+            return YES;
+        }
     }
     return [super migrateValue: value forKey: key from: fromVersion to: toVersion];
 }
