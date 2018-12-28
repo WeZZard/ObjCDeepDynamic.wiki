@@ -4,8 +4,8 @@
 
 ## Out-of-Box Features
 
-- [[ObjCDynamicObject||ObjCDynamicObject]]
-- [[ObjCDynamicCoded||ObjCDynamicCoded]]
+- [[ObjCDynamicObject|ObjCDynamicObject]]
+- [[ObjCDynamicCoded|ObjCDynamicCoded]]
 
 ## Advanced Features
 
