@@ -13,6 +13,7 @@ properties in Swift to a subclass of `ObjCDynamicObject`.
 User.h
 
 ```objc
+#import <Foundation/Foundation.h>
 #import <ObjCDeepDynamic/ObjCDynamicObject.h>
 
 @interface User: ObjCDynamicObject
