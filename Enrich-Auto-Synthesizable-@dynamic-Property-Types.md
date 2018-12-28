@@ -116,6 +116,17 @@ Version.m
         [self setPrimitiveValue: versionStorage forKey: _prop];
     }
 };
+
+@ObjCDynamicPropertyGetter(Version, NONATOMIC) {
+    return [[self primitiveValueForKey:_prop] versionValue];
+};
+
+@ObjCDynamicPropertySetter(Version, NONATOMIC) {
+    _VersionStorage * versionStorage = [[_VersionStorage alloc] initWithMajorVersion: newValue.majorVersion
+                                                                        minorVersion: newValue.minorVersion
+                                                                        patchVersion: newValue.patchVersion];
+    [self setPrimitiveValue: versionStorage forKey: _prop];
+};
 ```
 
 Config.h
