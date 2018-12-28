@@ -22,7 +22,7 @@ auto synthesizing to custom scalar types really have effects on the
 system.
 
 The `PROPERTY_ATTRIBUTES` is optional. When left blank, it means an
-`assign` property in normal Objective-C property declaration.
+`atomic`, `assign` property in normal Objective-C property declaration.
 
 Within the block of `@ObjCDynamicPropertyGetter` and
 `@ObjCDynamicPropertySetter`, you can access the name of the property with
