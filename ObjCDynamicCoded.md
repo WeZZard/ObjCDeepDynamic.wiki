@@ -1,8 +1,9 @@
 # Introduction
 
-`ObjCDynamicCoded` is a subclass of `ObjCDynamicObject`. Not only it
-supports `@dynamic` property auto synthesizing, it also understands
-how to encode and decode the values of its `@dynamic` properties.
+`ObjCDynamicCoded` is a subclass of `ObjCDynamicObject` which conforms to
+`NSCoding`. Not only it supports `@dynamic` property auto synthesizing, it
+also understands how to encode and decode the values of its `@dynamic`
+properties.
 
 ## Controlling Property Default Value
 
