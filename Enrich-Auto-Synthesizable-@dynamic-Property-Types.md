@@ -101,7 +101,7 @@ typedef struct _Version {
         _VersionStorage * versionStorage = [[_VersionStorage alloc] initWithMajorVersion: newValue.majorVersion
                                                                             minorVersion: newValue.minorVersion
                                                                             patchVersion: newValue.patchVersion];
-        [self setPrimitiveValue: versionStorage forKey:_prop];
+        [self setPrimitiveValue: versionStorage forKey: _prop];
     }
 };
 
