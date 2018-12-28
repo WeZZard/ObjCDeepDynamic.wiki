@@ -15,23 +15,29 @@ a scalar type with following macros:
 };
 ```
 
-Within the block of `@ObjCDynamicPropertyGetter` and `@ObjCDynamicPropertySetter`,
-you can access the name of the property with a C macro `_prop`, which is
-quite like the `_cmd` derivative in an Objective-C method.
+The `PROPERTY_TYPE` is required. Only scalar types (C struct or union)
+make sense. Since Objective-C classes are all recognzied as type of `id`
+in Objective-C type encoding system, only adding support of `@dynamic`
+auto synthesizing to custom scalar types really have effects on the
+system.
+
+The `PROPERTY_ATTRIBUTES` is optional. When left blank, it means an
+`assign` property in normal Objective-C property declaration.
+
+Within the block of `@ObjCDynamicPropertyGetter` and
+`@ObjCDynamicPropertySetter`, you can access the name of the property with
+a C macro `_prop`, which is quite like the `_cmd` derivative in an
+Objective-C method.
 
 Within the block of `@ObjCDynamicPropertySetter`, you can access the newly
-set value with variable name `newValue`, just like implementing a setter
-in Swift.
+set value with the variable name `newValue`, just like implementing a
+setter in Swift.
 
 When implementing the getter or the setter, you can access the primitive
 value storage with `[self primitiveValueForKey:]` and
 `[self setPrimitiveValue:forKey]`.
 
-Since Objective-C classes are all recognzied as `id` type in Objective-C
-type encoding system, you can only add support of `@dynamic` auto
-synthesizing to custom scalar types (C struct or union).
-
-# Available Property Attributes
+## Available Property Attributes
 
 - COPY: Equivilant to `copy` in Objective-C property decalaration.
 - RETAIN: Equivilant to `retain` or `strong` in Objective-C property
@@ -44,16 +50,7 @@ If property attributes of `@ObjCDynamicPropertyGetter` and
 `@ObjCDynamicPropertySetter` does not contain `COPY`, `RETAIN` and `WEAK`,
 it means `assign`.
 
-# Notes
-
-All the `@dynamic` properties defined in Swift would be recognized as an
-`atomic` property.
-
-This feature only works in Objective-C, because Swift doesn't fully
-support C macros, which the definition block of `@dynamic` property auto
-synthesizing is implemented with.
-
-# Example
+## Example
 
 There is a detailed example.
 
@@ -109,3 +106,12 @@ typedef struct _Version {
 };
 
 ```
+
+## Notes
+
+All the `@dynamic` properties defined in Swift would be recognized as an
+`atomic` property.
+
+This feature only works in Objective-C, because Swift doesn't fully
+support C macros, which the definition block of `@dynamic` property auto
+synthesizing is implemented with.
