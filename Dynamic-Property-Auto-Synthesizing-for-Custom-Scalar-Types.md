@@ -1,6 +1,4 @@
-# `@dynamic` Property Auto Synthesizing for Custom Scalar Types
-
-## Introduction
+# Introduction
 
 Typically, you can add support of `@dynamic` property auto synthesizing to
 a scalar type with following macros:
@@ -33,7 +31,7 @@ Since Objective-C classes are all recognzied as `id` type in Objective-C
 type encoding system, you can only add support of `@dynamic` auto
 synthesizing to custom scalar types (C struct or union).
 
-## Available Property Attributes
+# Available Property Attributes
 
 - COPY: Equivilant to `copy` in Objective-C property decalaration.
 - RETAIN: Equivilant to `retain` or `strong` in Objective-C property
@@ -46,7 +44,7 @@ If property attributes of `@ObjCDynamicPropertyGetter` and
 `@ObjCDynamicPropertySetter` does not contain `COPY`, `RETAIN` and `WEAK`,
 it means `assign`.
 
-## Notes
+# Notes
 
 All the `@dynamic` properties defined in Swift would be recognized as an
 `atomic` property.
@@ -55,7 +53,7 @@ This feature only works in Objective-C, because Swift doesn't fully
 support C macros, which the definition block of `@dynamic` property auto
 synthesizing is implemented with.
 
-## Example
+# Example
 
 There is a detailed example.
 
