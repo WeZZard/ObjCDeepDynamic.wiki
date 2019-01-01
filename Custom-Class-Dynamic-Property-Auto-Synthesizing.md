@@ -1,7 +1,7 @@
 # Introduction
 
 By conforming to `ObjCDynamicPropertySynthesizing`, you can get your class
-to be able to synthesizing `@dynamic` property automatically.
+to be able to synthesize `@dynamic` property automatically.
 
 ## Examples
 
